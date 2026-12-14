@@ -9,10 +9,8 @@ namespace Module7JsonStudentRecords
 {
     public partial class Form1 : Form
     {
-        // Stores student records while the application is running.
         private List<Student> students = new List<Student>();
 
-        // Determines where the JSON file will be stored.
         private readonly string filePath =
             Path.Combine(Application.StartupPath, "students.json");
 
@@ -20,13 +18,11 @@ namespace Module7JsonStudentRecords
         {
             InitializeComponent();
 
-            // Connect buttons to their respective event handlers.
             btnAddStudent.Click += btnAddStudent_Click;
             btnSaveJson.Click += btnSaveJson_Click;
             btnLoadJson.Click += btnLoadJson_Click;
             btnClear.Click += btnClear_Click;
 
-            // Configure the DataGridView.
             dgvStudents.AutoGenerateColumns = true;
             dgvStudents.ReadOnly = true;
             dgvStudents.AllowUserToAddRows = false;
@@ -36,7 +32,6 @@ namespace Module7JsonStudentRecords
             DisplayStudents();
         }
 
-        // Validates the information entered by the user.
         private bool ValidateInput()
         {
             if (nudStudentId.Value <= 0)
@@ -75,7 +70,6 @@ namespace Module7JsonStudentRecords
             return true;
         }
 
-        // Creates and adds a student to the collection.
         private void AddStudent()
         {
             if (!ValidateInput())
@@ -95,17 +89,15 @@ namespace Module7JsonStudentRecords
             DisplayStudents();
             ClearInputFields();
 
-            lblStatus.Text = "Student added successfully.";
+            lblStatus.Text = "Student was added successfully.";
         }
 
-        // Refreshes the DataGridView.
         private void DisplayStudents()
         {
             dgvStudents.DataSource = null;
             dgvStudents.DataSource = students;
         }
 
-        // Clears the student input controls.
         private void ClearInputFields()
         {
             nudStudentId.Value = nudStudentId.Minimum;
@@ -117,13 +109,12 @@ namespace Module7JsonStudentRecords
             txtFirstName.Focus();
         }
 
-        // Serializes the student collection and saves it to JSON.
         private void SaveStudents()
         {
             if (students.Count < 5)
             {
                 lblStatus.Text =
-                    "Add at least five students before saving.";
+                    "Add at least five student before saving.";
 
                 MessageBox.Show(
                     "You must add at least five student records before saving.",
@@ -155,7 +146,7 @@ namespace Module7JsonStudentRecords
             }
             catch (UnauthorizedAccessException ex)
             {
-                lblStatus.Text = "Permission denied while saving.";
+                lblStatus.Text = "Permission was denied while saving.";
 
                 MessageBox.Show(ex.Message, "Access Denied");
             }
@@ -173,7 +164,6 @@ namespace Module7JsonStudentRecords
             }
         }
 
-        // Reads and deserializes the JSON file.
         private void LoadStudents()
         {
             try
@@ -258,7 +248,6 @@ namespace Module7JsonStudentRecords
             }
         }
 
-        // Clears the collection and displayed records.
         private void ClearDisplay()
         {
             students.Clear();
@@ -269,25 +258,21 @@ namespace Module7JsonStudentRecords
             lblStatus.Text = "Student records cleared successfully.";
         }
 
-        // Add Student button.
         private void btnAddStudent_Click(object sender, EventArgs e)
         {
             AddStudent();
         }
 
-        // Save to JSON button.
         private void btnSaveJson_Click(object sender, EventArgs e)
         {
             SaveStudents();
         }
 
-        // Load from JSON button.
         private void btnLoadJson_Click(object sender, EventArgs e)
         {
             LoadStudents();
         }
 
-        // Clear Display button.
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearDisplay();
